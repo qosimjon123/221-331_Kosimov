@@ -1,0 +1,36 @@
+# Qt
+*.pro.user*
+*.qmake.stash
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+*-build-*
+
+# Visual Studio
+*.ilk
+*.pdb
+*.obj
+*.exe
+*.user
+*.suo
+*.ncb
+*.aps
+
+# OpenSSL
+*.pem
+*.key
+*.crt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
