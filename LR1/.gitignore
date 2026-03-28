@@ -6,6 +6,8 @@ ui_*.h
 qrc_*.cpp
 Makefile*
 *-build-*
+build/
+.qtcreator/
 
 # Visual Studio
 *.ilk
