@@ -3,6 +3,12 @@ CONFIG += c++17
 TARGET = LR1_PassManager
 TEMPLATE = app
 
+# Debug: удобная отладка из Qt Creator (без блокировки по IsDebuggerPresent).
+# Release: полная антиотладка; exe без отладчика — без предупреждения.
+CONFIG(debug, debug|release) {
+    DEFINES += LR1_SKIP_ANTIDEBUG
+}
+
 SOURCES += \
     src/main.cpp \
     src/loginwindow.cpp \

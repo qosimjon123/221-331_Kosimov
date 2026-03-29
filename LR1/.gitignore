@@ -1,3 +1,6 @@
+# Локальные данные (plaintext не в репозитории)
+data/credentials.json
+
 # Qt
 *.pro.user*
 *.qmake.stash

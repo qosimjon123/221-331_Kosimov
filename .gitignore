@@ -1,0 +1,37 @@
+# Qt / qmake
+*.pro.user*
+*.qmake.stash
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+*-build-*
+build/
+.qtcreator/
+
+# MSVC / toolchain
+*.ilk
+*.pdb
+*.obj
+*.exe
+*.user
+*.suo
+*.ncb
+*.aps
+
+# Локальные данные (не коммитить plaintext-хранилище)
+**/data/credentials.json
+
+# OpenSSL keys (локально)
+*.pem
+*.key
+*.crt
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.log

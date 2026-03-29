@@ -20,11 +20,17 @@ void AntiDebug::showDebugWarning() {
                        "Закройте отладчик и перезапустите приложение.");
     debugDetected = true;
 }
-void AntiDebug::performDebugCheck() {
-    
+bool AntiDebug::performDebugCheck()
+{
+#if defined(LR1_SKIP_ANTIDEBUG)
+    return true;
+#else
     if (isDebuggerPresent()) {
         showDebugWarning();
+        return false;
     }
+    return true;
+#endif
 }
 bool AntiDebug::checkWindowsDebugger() {
 #ifdef _WIN32

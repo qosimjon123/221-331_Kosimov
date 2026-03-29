@@ -66,9 +66,10 @@ public:
         }
         
         
-        antiDebug->performDebugCheck();
-        
-        
+        if (!antiDebug->performDebugCheck()) {
+            return -1;
+        }
+
         loginWindow = new LoginWindow();
         connect(loginWindow, &LoginWindow::pinEntered, this, &PasswordManager::onPinEntered);
         

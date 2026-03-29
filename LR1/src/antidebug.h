@@ -16,8 +16,11 @@ public:
     void showDebugWarning();
     
     
-    void performDebugCheck();
-    
+    /** @return false — отладчик обнаружен, приложение должно завершиться (до ввода PIN). */
+    bool performDebugCheck();
+
+    bool isDebugBlocked() const { return debugDetected; }
+
 private:
     bool debugDetected;
     
