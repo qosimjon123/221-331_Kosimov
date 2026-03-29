@@ -41,6 +41,8 @@ make
 
 **Windows (MSVC / MinGW):** соберите проект в Qt Creator или из командной строки Developer Prompt; исполняемый файл будет `LR1_PassManager.exe`. Отдельный сценарий с «protector» и полной антиотладкой ориентирован на Windows (`protector.cpp` / сборка вручную при необходимости).
 
+**Если qmake пишет `msvc-version.conf loaded but QMAKE_MSC_VER isn't set`:** вы вызываете qmake от *Qt for MSVC*, но компилятор Visual Studio не в `PATH`. Варианты: (1) открыть **«x64 Native Tools Command Prompt for VS 2022»** (или 2019), перейти в папку проекта и снова `qmake` / `nmake` или `jom`; (2) собирать из **Qt Creator**, выбрав Kit **MSVC** с установленным VS; (3) установить Qt **MinGW** и вызывать `qmake` из `...\mingw_64\bin\qmake.exe` — тогда используется не MSVC, а MinGW. В `LR1.pro` добавлен запасной `QMAKE_MSC_VER` для типичного VS 2022; при только VS 2019 в `.pro` может понадобиться значение `1920` вместо `1930`.
+
 ## Требования
 - Qt 6.x
 - OpenSSL 3.x

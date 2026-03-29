@@ -3,6 +3,15 @@ CONFIG += c++17
 TARGET = LR1_PassManager
 TEMPLATE = app
 
+# Qt MSVC: без vcvars / без Qt Creator qmake не видит cl.exe → «QMAKE_MSC_VER isn't set».
+# Надёжнее: «x64 Native Tools Command Prompt for VS» или сборка из Qt Creator с Kit MSVC.
+# Если только VS 2019 — замените 1930 на 1920.
+win32-msvc* {
+    isEmpty(QMAKE_MSC_VER) {
+        QMAKE_MSC_VER = 1930
+    }
+}
+
 # Debug: удобная отладка из Qt Creator (без блокировки по IsDebuggerPresent).
 # Release: полная антиотладка; exe без отладчика — без предупреждения.
 CONFIG(debug, debug|release) {
