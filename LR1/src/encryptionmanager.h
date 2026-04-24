@@ -8,7 +8,6 @@
 #include "credential.h"
 class EncryptionManager {
 public:
-    /** Итерации PBKDF2 для ключа файла (должно совпадать с tools/encrypt_vault.py). */
     static constexpr int kPbkdf2Iterations = 100000;
     EncryptionManager();
     ~EncryptionManager();
