@@ -1,5 +1,5 @@
 #include "minidex/Parser.hpp"
-#include "minidex/Pipeline.hpp"
+#include "minidex/Pipeline.hpp" // ++++++ добавлено: validateDocument, buildReport, Options
 
 #include <cstddef>
 #include <cstdint>
@@ -10,10 +10,8 @@
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
-    // TODO: вызовите целевую функцию декодирования одной записи.
-    // Эта обертка должна быть компактной и не зависеть от main().
-    // (void)data;
-    // (void)size;
+    // ++++++ BEGIN | реализация harness (одна запись)
+    // ++++++
     const minidex::ParseResult pr = minidex::decodeOneRecord(data, size);
     if (!pr.ok) {
         return 0;
@@ -24,6 +22,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     }
     minidex::Options opts{};
     (void)minidex::buildReport(pr.document, opts);
+    // ++++++ END
     return 0;
 }
 

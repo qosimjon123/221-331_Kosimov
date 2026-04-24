@@ -6,7 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <unistd.h>
+#include <unistd.h> // ++++++ добавлено: getpid, unlink для сценариев Reporter
 
 namespace {
 
@@ -29,10 +29,15 @@ void validFileParses()
     const minidex::ParseResult parsed = parseText(input);
     assert(parsed.ok);
     assert(parsed.document.records.size() == 1);
+    // ++++++ BEGIN | доб. проверки к исходному smoke-тесту
+    // ++++++
     assert(parsed.document.records[0].name == "alpha");
     assert(parsed.document.records[0].payload.size() == 12);
+    // ++++++ END
 }
 
+// ++++++ BEGIN | новые тесты (валидация, границы, пути, decodeOneRecord, Reporter)
+// ++++++
 void validTagsFileParses()
 {
     const std::string input =
@@ -228,11 +233,15 @@ void decodeOneRecordRejectsCompleteIndexFile()
     assert(!p.ok);
 }
 
+// ++++++ END
+
 } // namespace
 
 int main()
 {
     validFileParses();
+    // ++++++ BEGIN | вызовы добавленных сценариев
+    // ++++++
     validTagsFileParses();
     badMagicRejected();
     badVersionLineRejected();
@@ -248,5 +257,6 @@ int main()
     writeReportToBadPathFails();
     decodeOneRecordAcceptsValidSlice();
     decodeOneRecordRejectsCompleteIndexFile();
+    // ++++++ END
     return 0;
 }
