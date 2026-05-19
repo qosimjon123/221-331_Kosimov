@@ -1,0 +1,12 @@
+enclave {
+    from "sgx_tstdc.edl" import *;
+
+    trusted {
+        /* функцию входа в анклав */
+        public void get_secret_enclave(int id, [out, size=len] char* output_buf, size_t len);
+    };
+
+    untrusted {
+        /* Здесь описываются OCALLs (вызовы из анклава наружу), нам они не нужны(хотя посмотрим пока не понятно) */
+    };
+};

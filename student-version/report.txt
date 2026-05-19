@@ -1,0 +1,24 @@
+MiniDex report
+profile: default
+mode: dump
+version: 1
+declared-records: 2
+parsed-records: 2
+accepted-records: 2
+average-score: 17
+
+record: beta
+kind: DOC
+score: 20
+budget: 91
+checksum: 2646672461
+tags: test
+payload: first entry
+
+record: gamma
+kind: NOTE
+score: 15
+budget: 156
+checksum: 1899247776
+tags: ops 2026
+payload: second item
